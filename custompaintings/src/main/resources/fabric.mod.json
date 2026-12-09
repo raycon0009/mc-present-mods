@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "custompaintings",
+  "version": "${version}",
+  "name": "Custom Paintings",
+  "description": "Turns images in the custom_paintings folder into paintings, sized from each image's shape. On a server, the images are sent to players automatically when they join.",
+  "icon": "assets/custompaintings/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.mcpresent.custompaintings.CustomPaintings"],
+    "client": ["dev.mcpresent.custompaintings.client.CustomPaintingsClient"]
+  },
+  "mixins": ["custompaintings.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

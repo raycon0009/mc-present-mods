@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "customdiscs-test",
+  "version": "1.0.0",
+  "name": "Custom Discs + Paintings tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.mcpresent.customdiscs.test.ModsClientGameTest"]
+  }
+}

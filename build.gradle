@@ -1,0 +1,84 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+}
+
+// Both mods share the same file-sync / virtual-pack code. It lives once in
+// shared/ under the placeholder package "sharedtemplate" and is copied into
+// each mod with the package renamed to that mod's id, so the two mods never
+// clash when installed together.
+subprojects { p ->
+	apply plugin: 'net.fabricmc.fabric-loom-remap'
+
+	version = rootProject.mod_version
+	group = rootProject.maven_group
+
+	base {
+		archivesName = p.name
+	}
+
+	loom {
+		splitEnvironmentSourceSets()
+
+		mods {
+			"${p.name}" {
+				sourceSet sourceSets.main
+				sourceSet sourceSets.client
+			}
+		}
+	}
+
+	def modId = p.name
+	// forcedskin is server-only and doesn't use the shared file-sync code.
+	def usesShared = p.name != 'forcedskin'
+	def genMain = layout.buildDirectory.dir("generated/shared/main")
+	def genClient = layout.buildDirectory.dir("generated/shared/client")
+
+	def copySharedMain = tasks.register('copySharedMain', Sync) {
+		from(rootProject.file('shared/main'))
+		into(genMain)
+		inputs.property('modId', modId)
+		eachFile { it.path = it.path.replace('sharedtemplate', modId) }
+		filter { String line -> line.replace('sharedtemplate', modId) }
+		includeEmptyDirs = false
+	}
+	def copySharedClient = tasks.register('copySharedClient', Sync) {
+		from(rootProject.file('shared/client'))
+		into(genClient)
+		inputs.property('modId', modId)
+		eachFile { it.path = it.path.replace('sharedtemplate', modId) }
+		filter { String line -> line.replace('sharedtemplate', modId) }
+		includeEmptyDirs = false
+	}
+
+	if (usesShared) {
+		sourceSets {
+			main { java { srcDir(copySharedMain) } }
+			client { java { srcDir(copySharedClient) } }
+		}
+	}
+
+	dependencies {
+		minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+	}
+
+	processResources {
+		def v = p.version
+		inputs.property "version", v
+		filesMatching("fabric.mod.json") {
+			expand "version": v
+		}
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		it.options.release = 21
+		it.options.encoding = 'UTF-8'
+	}
+
+	java {
+		sourceCompatibility = JavaVersion.VERSION_21
+		targetCompatibility = JavaVersion.VERSION_21
+	}
+}

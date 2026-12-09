@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.mcpresent.customdiscs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BuiltInPackSourceAccessor", "PackRepositoryMixin"],
+  "client": ["client.SoundBufferLibraryMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

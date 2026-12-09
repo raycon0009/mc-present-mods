@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "customdiscs:item/custom_music_disc",
+    "tints": [
+      { "type": "minecraft:constant", "value": -1 },
+      { "type": "minecraft:custom_model_data", "index": 0, "default": 16739724 }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// MP3 decoder (LGPL-2.1), bundled inside the mod jar via jar-in-jar.
+	implementation 'javazoom:jlayer:1.0.1'
+	include 'javazoom:jlayer:1.0.1'
+}
+
+// The in-game test (src/gametest) runs both mods together. The paintings mod
+// is loaded from its freshly built dev jar (a project dependency would be
+// cached by Loom and go stale).
+def paintingsDevJar = project(':custompaintings').layout.buildDirectory.file('devlibs/custompaintings-1.0.0-dev.jar')
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+	dependsOn ':custompaintings:jar'
+	jvmArgs "-Dfabric.addMods=${paintingsDevJar.get().asFile.absolutePath}"
+}
+
+// Automated in-game test: ./gradlew :customdiscs:runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'customdiscs-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		// Accepted by the user for the local test dedicated server.
+		eula = true
+	}
+}

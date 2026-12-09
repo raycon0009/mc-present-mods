@@ -1,0 +1,39 @@
+# Build output and Gradle caches
+.gradle/
+build/
+*/build/
+*/run/
+run/
+dist/
+out/
+bin/
+
+# IDE / local tool config
+.idea/
+*.iml
+.vscode/
+.claude/
+
+# Crash dumps and logs
+*.hprof
+*.log
+
+# Personal media, server files and helper scripts (kept local only)
+server-media/
+server-mods/
+friend-pack/
+photo.jpg
+preview.png
+skin.png
+skin_photo.png
+make_skin.py
+viewer.html
+
+# Media anywhere except the generated in-game test files
+*.mp3
+*.ogg
+*.mp4
+*.mov
+*.jpeg
+*.jpg
+!customdiscs/src/gametest/resources/testmedia/**

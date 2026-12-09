@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "forcedskin",
+  "version": "${version}",
+  "name": "Forced Skin",
+  "description": "Server-side /skin command: players pick a signed skin from config/forcedskin.json and get it on their next join. Useful for offline-mode (cracked) players, who otherwise have no skin. Players don't need the mod installed.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.mcpresent.forcedskin.ForcedSkin"
+    ]
+  },
+  "mixins": [
+    "forcedskin.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
